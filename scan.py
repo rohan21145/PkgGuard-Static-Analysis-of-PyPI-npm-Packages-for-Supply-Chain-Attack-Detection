@@ -2,7 +2,7 @@ import os
 import sys
 
 from pkgguard.fetcher.pypi import fetch_pypi
-from pkgguard.analyzers import install_script, build_config, obfuscation
+from pkgguard.analyzers import install_script, build_config, obfuscation, credentials
 from pkgguard.scoring import score
 
 for arg in sys.argv[1:]:
@@ -11,11 +11,11 @@ for arg in sys.argv[1:]:
     else:
         root, version = fetch_pypi(arg)
         name = f"{arg} {version}"
-    findings, scanned = [], []
-    for mod in (install_script, build_config, obfuscation):
+    findings, scanned = [], set()
+    for mod in (install_script, build_config, obfuscation, credentials):
         f, s = mod.analyze(root)
         findings += f
-        scanned += s
+        scanned.update(s)
     pts, label = score(findings)
     print(f"{name}: {label} ({pts}/100) | {len(findings)} findings, {len(scanned)} files scanned")
     for x in sorted(findings, key=lambda f: -f.severity)[:5]:
