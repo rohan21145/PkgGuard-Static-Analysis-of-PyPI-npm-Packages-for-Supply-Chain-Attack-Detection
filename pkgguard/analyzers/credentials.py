@@ -23,9 +23,8 @@ def _public_ip(s):
             ip = ipaddress.ip_address(m.group(1))
         except ValueError:
             continue
-        if not (ip.is_private or ip.is_loopback or ip.is_unspecified or ip.is_link_local):
-            return m.group(1)
-    return None
+        if ip.is_global:
+            return None
 
 
 def _docstring_ids(tree):

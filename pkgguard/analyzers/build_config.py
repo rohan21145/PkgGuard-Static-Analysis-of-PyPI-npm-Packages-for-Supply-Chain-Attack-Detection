@@ -6,7 +6,7 @@ from pkgguard.models import Finding
 KNOWN_BACKENDS = {
     "setuptools.build_meta", "setuptools.build_meta:__legacy__",
     "flit_core.buildapi", "hatchling.build", "poetry.core.masonry.api",
-    "mesonpy", "maturin", "scikit_build_core.build", "pdm.backend",
+    "mesonpy", "maturin", "scikit_build_core.build", "pdm.backend", "uv_build",
 }
 
 
