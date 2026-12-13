@@ -2,7 +2,7 @@ import os
 import sys
 
 from pkgguard.fetcher.pypi import fetch_pypi
-from pkgguard.analyzers import install_script, build_config, obfuscation, credentials
+from pkgguard.analyzers import install_script, build_config, obfuscation, credentials, payloads
 from pkgguard.scoring import score
 
 for arg in sys.argv[1:]:
@@ -12,7 +12,7 @@ for arg in sys.argv[1:]:
         root, version = fetch_pypi(arg)
         name = f"{arg} {version}"
     findings, scanned = [], set()
-    for mod in (install_script, build_config, obfuscation, credentials):
+    for mod in (install_script, build_config, obfuscation, credentials, payloads):
         f, s = mod.analyze(root)
         findings += f
         scanned.update(s)

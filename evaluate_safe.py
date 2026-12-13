@@ -7,20 +7,20 @@ import shutil
 import sys
 import urllib.request
 import warnings
-
+from pkgguard.analyzers import typosquat
 warnings.filterwarnings("ignore")
 
 from pkgguard.fetcher.pypi import fetch_pypi
-from pkgguard.analyzers import install_script, build_config, obfuscation, credentials
+from pkgguard.analyzers import install_script, build_config, obfuscation, credentials, payloads
 from pkgguard.scoring import score
 
 URL = "https://raw.githubusercontent.com/hugovk/top-pypi-packages/main/top-pypi-packages.json"
-MODS = (install_script, build_config, obfuscation, credentials)
+MODS = (install_script, build_config, obfuscation, credentials, payloads)
 
 
 def main(n, seed):
     data = json.load(urllib.request.urlopen(URL, timeout=30))
-    names = [r["project"] for r in data["rows"][:1000]]
+    names = [r["project"] for r in data["rows"][1000:3000]]
     random.Random(seed).shuffle(names)
     names = names[:n]
 
@@ -36,6 +36,8 @@ def main(n, seed):
         for mod in MODS:
             f, _ = mod.analyze(root)
             findings += f
+            findings += typosquat.check_name(name)
+
         shutil.rmtree(os.path.dirname(root), ignore_errors=True)
         pts, label = score(findings)
         rules = sorted({f.rule for f in findings})

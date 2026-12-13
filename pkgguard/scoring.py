@@ -1,7 +1,7 @@
 import re
 
 TEST_DIRS = {"test", "tests", "testing", "examples", "docs", "doc"}
-WEAK = {"custom_install_command", "base64_blob", "credential_path", "chained_dynamic_import"}
+WEAK = {"custom_install_command", "base64_blob", "credential_path", "chained_dynamic_import","unknown_build_backend" }
 
 
 def effective_severity(f):

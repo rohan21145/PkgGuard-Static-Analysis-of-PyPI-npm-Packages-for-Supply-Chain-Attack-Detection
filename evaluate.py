@@ -7,10 +7,12 @@ import subprocess
 import sys
 import tempfile
 
-from pkgguard.analyzers import install_script, build_config, obfuscation, credentials
+from pkgguard.analyzers import typosquat
+from pkgguard.analyzers import install_script, build_config, obfuscation, credentials, payloads
 from pkgguard.scoring import score
 
-MODS = (install_script, build_config, obfuscation, credentials)
+MODS = (install_script, build_config, obfuscation, credentials, payloads)
+
 
 
 def scan_dir(root):
@@ -42,6 +44,7 @@ def main(base, n, seed):
                 failed += 1
                 continue
             findings = scan_dir(tmp)
+            findings += typosquat.check_name(pkg)
         except Exception:
             failed += 1
             continue
