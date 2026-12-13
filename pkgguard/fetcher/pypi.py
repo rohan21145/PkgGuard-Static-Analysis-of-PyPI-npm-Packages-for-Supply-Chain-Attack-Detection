@@ -4,7 +4,9 @@ import tempfile
 import zipfile
 
 import requests
+import time
 
+MAX_BYTES = 30 * 1024 * 1024
 
 def get_download_info(name):
     r = requests.get(f"https://pypi.org/pypi/{name}/json", timeout=10)
@@ -45,11 +47,14 @@ def fetch_pypi(name):
     url, filename, version = get_download_info(name)
     workdir = tempfile.mkdtemp(prefix="pkgguard_")
     archive = os.path.join(workdir, filename)
+    start = time.time()
     with requests.get(url, stream=True, timeout=30) as r:
         r.raise_for_status()
         with open(archive, "wb") as f:
             for chunk in r.iter_content(8192):
                 f.write(chunk)
+                if time.time() - start > 60:
+                    raise TimeoutErro(f"{name}: download over 60s, skipped")
     dest = os.path.join(workdir, "src")
     os.makedirs(dest)
     safe_extract(archive, dest)
