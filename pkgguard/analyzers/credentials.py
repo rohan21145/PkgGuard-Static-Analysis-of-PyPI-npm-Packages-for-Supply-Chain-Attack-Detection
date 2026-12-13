@@ -24,8 +24,8 @@ def _public_ip(s):
         except ValueError:
             continue
         if ip.is_global:
-            return None
-
+            return m.group(1)
+    return None
 
 def _docstring_ids(tree):
     ids = set()
